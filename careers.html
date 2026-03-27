@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Careers – Neko Health</title>
   <meta name="description" content="Join Neko Health and help shape the future of preventive healthcare." />
-  <meta http-equiv="refresh" content="3;url=https://jobs.ashbyhq.com/neko-health" />
+  <meta http-equiv="refresh" content="0;url=https://jobs.ashbyhq.com/neko-health" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/inner-pages.css" />
 </head>
@@ -52,7 +52,6 @@
           <p class="eyebrow section-eyebrow" style="margin-bottom:var(--space-l)">Join the team</p>
           <h1 class="display-s" style="margin-bottom:var(--space-xl)">Careers at Neko</h1>
           <p class="body-m color-secondary" style="margin-bottom:var(--space-2xl)">We're building the future of preventive health. Join a world-class team of engineers, clinicians, and designers on a mission to help people live longer, healthier lives.</p>
-          <p class="body-s color-secondary" style="margin-bottom:var(--space-2xl)">Redirecting you to our jobs page in <span id="countdown" style="font-weight:600;color:var(--color-brand-strong)">3</span> seconds…</p>
           <a href="https://jobs.ashbyhq.com/neko-health" class="btn btn-primary" style="margin:0 auto;">View open roles →</a>
           <p class="body-xs color-secondary" style="margin-top:var(--space-xl)">Or go directly to <a href="https://jobs.ashbyhq.com/neko-health" class="link-brand">jobs.ashbyhq.com/neko-health</a></p>
         </div>
@@ -61,17 +60,6 @@
   </main>
 
   <script src="js/main.js"></script>
-  <script>
-    let n = 3;
-    const el = document.getElementById('countdown');
-    const t = setInterval(() => {
-      n--;
-      if (el) el.textContent = n;
-      if (n <= 0) {
-        clearInterval(t);
-        window.location.href = 'https://jobs.ashbyhq.com/neko-health';
-      }
-    }, 1000);
-  </script>
+  <script>window.location.replace('https://jobs.ashbyhq.com/neko-health');</script>
 </body>
 </html>
