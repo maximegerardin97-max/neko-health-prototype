@@ -297,11 +297,9 @@ ul, ol { list-style: none; }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: var(--space-4xl);
   padding-bottom: var(--space-4xl);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  margin-bottom: var(--space-xl);
 }
 
 .footer-brand .footer-logo {
@@ -366,31 +364,7 @@ ul, ol { list-style: none; }
 
 .footer-link:hover { color: var(--color-white); }
 
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  flex-wrap: wrap;
-}
-
-.footer-copyright {
-  font-size: var(--text-body-xs);
-  color: rgba(255,255,255,0.35);
-}
-
-.footer-legal-links {
-  display: flex;
-  gap: var(--space-xl);
-}
-
-.footer-legal-link {
-  font-size: var(--text-body-xs);
-  color: rgba(255,255,255,0.35);
-  transition: color var(--transition-fast);
-}
-
-.footer-legal-link:hover { color: rgba(255,255,255,0.65); }
+/* footer-bottom removed */
 
 /* --- Section Helpers --- */
 .section { padding: var(--space-4xl) 0; }

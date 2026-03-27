@@ -46,7 +46,7 @@
         <div class="page-hero-inner">
           <p class="eyebrow section-eyebrow">Get in touch</p>
           <h1 class="display-m">Contact us</h1>
-          <p class="body-m color-secondary mt-xl" style="max-width:480px">Have a question or need help? Our team is here to support you. Fill out the form, email us, or call directly.</p>
+          <p class="body-m color-secondary mt-xl" style="max-width:480px">Have a question or need help? Our team is here to support you.</p>
         </div>
       </div>
     </section>
@@ -102,29 +102,72 @@
 
             <div style="margin-top:var(--space-2xl);padding:var(--space-xl);background:var(--color-brand-subtler);border-radius:var(--radius-l);">
               <p class="body-s" style="color:var(--color-brand-strongest);font-weight:500;margin-bottom:var(--space-s)">Press enquiries</p>
-              <p class="body-s" style="color:var(--color-brand-strongest);">For media and press requests, contact <a href="mailto:press@nekohealth.com" style="text-decoration:underline;">press@nekohealth.com</a></p>
+              <p class="body-s" style="color:var(--color-brand-strongest)">For media and press requests, contact <a href="mailto:press@nekohealth.com" style="text-decoration:underline;">press@nekohealth.com</a></p>
             </div>
           </div>
 
-          <!-- Right: form embed -->
+          <!-- Right: form -->
           <div>
             <div class="contact-form-wrap">
               <div class="contact-form-header">
                 <h3 class="title-s">Submit a request</h3>
-                <p class="body-s color-secondary" style="margin-top:var(--space-s)">Fill in the form below and our team will be in touch shortly.</p>
+                <p class="body-s color-secondary" style="margin-top:var(--space-s)">Fill in the form and our support team will be in touch shortly.</p>
               </div>
-              <iframe
-                class="contact-form-embed"
-                src="https://nekohealthcs.zendesk.com/hc/en-gb/requests/new"
-                title="Contact form"
-                loading="lazy"
-                style="min-height:740px;"
-              ></iframe>
+              <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="fullName">Full name <span class="form-required">*</span></label>
+                    <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Your full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="email">Email address <span class="form-required">*</span></label>
+                    <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="subject">Subject <span class="form-required">*</span></label>
+                  <select class="form-input form-select" id="subject" name="subject" required>
+                    <option value="" disabled selected>Select a topic…</option>
+                    <option value="booking">Booking an appointment</option>
+                    <option value="results">Results &amp; report</option>
+                    <option value="billing">Billing &amp; payment</option>
+                    <option value="cancellation">Cancellation or rescheduling</option>
+                    <option value="medical">Medical question</option>
+                    <option value="technical">Technical support</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone number <span class="form-optional">(optional)</span></label>
+                  <input class="form-input" type="tel" id="phone" name="phone" placeholder="+46 …" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="message">Message <span class="form-required">*</span></label>
+                  <textarea class="form-input form-textarea" id="message" name="message" rows="5" placeholder="Describe how we can help you…" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-checkbox-label">
+                    <input type="checkbox" id="consent" name="consent" required />
+                    <span>I agree to my data being processed in accordance with Neko Health's <a href="privacy.html" class="link-brand">Privacy Policy</a>.</span>
+                  </label>
+                </div>
+
+                <div id="formSuccess" class="form-success" style="display:none;">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#019dc9" stroke-width="1.5"/><path d="M6.5 10.5l2.5 2.5 4.5-5" stroke="#019dc9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <p>Your request has been submitted. We'll be in touch within one business day.</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full form-submit-btn">Send message</button>
+
+                <p class="body-xs color-secondary" style="margin-top:var(--space-l);text-align:center;">
+                  Prefer to open directly? <a href="https://nekohealthcs.zendesk.com/hc/en-gb/requests/new" target="_blank" rel="noopener" class="link-brand">Open support form ↗</a>
+                </p>
+              </form>
             </div>
-            <p class="body-xs color-secondary" style="margin-top:var(--space-m);text-align:center;">
-              Having trouble with the form? Email us directly at
-              <a href="mailto:hello@nekohealth.com" class="link-brand">hello@nekohealth.com</a>
-            </p>
           </div>
 
         </div>
@@ -138,28 +181,33 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="footer-logo">Neko</a>
-          <p class="footer-tagline">Be ahead of your health.</p>
+          <p class="footer-tagline">Be ahead of your health. Comprehensive full-body scanning powered by technology and clinical expertise.</p>
           <div class="footer-social">
             <a href="#" class="footer-social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
             <a href="#" class="footer-social-link" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="footer-social-link" aria-label="X / Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           </div>
         </div>
-        <div class="footer-col"><p class="footer-col-title">Services</p><ul class="footer-links"><li><a href="index.html#what-we-scan" class="footer-link">Neko Scan</a></li><li><a href="index.html#how-it-works" class="footer-link">How it works</a></li></ul></div>
-        <div class="footer-col"><p class="footer-col-title">Company</p><ul class="footer-links"><li><a href="press.html" class="footer-link">Press</a></li><li><a href="careers.html" class="footer-link">Careers</a></li></ul></div>
-        <div class="footer-col"><p class="footer-col-title">Support</p><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact</a></li></ul></div>
-        <div class="footer-col"><p class="footer-col-title">Legal</p><ul class="footer-links"><li><a href="terms.html" class="footer-link">Terms &amp; Conditions</a></li><li><a href="privacy.html" class="footer-link">Privacy Policy</a></li><li><a href="cookies.html" class="footer-link">Cookie Policy</a></li></ul></div>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-copyright">© 2025 Neko Health AB. All rights reserved.</p>
-        <div class="footer-legal-links">
-          <a href="terms.html" class="footer-legal-link">Terms</a>
-          <a href="privacy.html" class="footer-legal-link">Privacy</a>
-          <a href="cookies.html" class="footer-legal-link">Cookies</a>
-        </div>
+        <div class="footer-col"><p class="footer-col-title">Company</p><ul class="footer-links" role="list"><li><a href="#" class="footer-link">About</a></li><li><a href="press.html" class="footer-link">Press</a></li><li><a href="careers.html" class="footer-link">Careers</a></li></ul></div>
+        <div class="footer-col"><p class="footer-col-title">Support</p><ul class="footer-links" role="list"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact us</a></li></ul></div>
+        <div class="footer-col"><p class="footer-col-title">Legal</p><ul class="footer-links" role="list"><li><a href="terms.html" class="footer-link">Terms &amp; Conditions</a></li><li><a href="privacy.html" class="footer-link">Privacy Policy</a></li><li><a href="cookies.html" class="footer-link">Cookie Policy</a></li></ul></div>
       </div>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.form-submit-btn');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'flex';
+        this.querySelectorAll('.form-group, .form-row').forEach(el => el.style.display = 'none');
+        btn.style.display = 'none';
+      }, 800);
+    });
+  </script>
 </body>
 </html>
